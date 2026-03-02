@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Gallery | Pet Lovers Zone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="Pet Lovers Zone Logo">
+    <span>Pet Lovers Zone</span>
+</a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pet-care.html">PetCare</a></li>
+            <li><a href="gallery.html" class="active">PetGallery</a></li>
+            <li><a href="fun-facts.html">FunFacts</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="gallery-section">
+    <h1>Pet Gallery</h1>
+    <p class="intro-text">
+        Explore our collection of pets. Click a category to filter the gallery.
+    </p>
+
+    <!-- Filter Buttons -->
+    <div class="gallery-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="dogs">Dogs</button>
+        <button class="filter-btn" data-category="cats">Cats</button>
+        <button class="filter-btn" data-category="birds">Birds</button>
+        <button class="filter-btn" data-category="fish">Fish</button>
+        <button class="filter-btn" data-category="rabbits">Rabbits</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid">
+        <!-- Example Dog -->
+        <div class="gallery-item" data-category="dogs">
+            <img src="images/goldenretriever2.jpg" alt="Dog 1">
+            <p>Golden Retriever</p>
+        </div>
+
+        <div class="gallery-item" data-category="dogs">
+            <img src="images/bulldog.webp" alt="Dog 2">
+            <p>Bulldog</p>
+        </div>
+
+        <!-- Example Cat -->
+        <div class="gallery-item" data-category="cats">
+            <img src="images/persiancat.jpg" alt="Cat 1">
+            <p>Persian Cat</p>
+        </div>
+
+        <div class="gallery-item" data-category="cats">
+            <img src="images/siamesecat.jpg" alt="Cat 2">
+            <p>Siamese Cat</p>
+        </div>
+
+        <!-- Example Bird -->
+        <div class="gallery-item" data-category="birds">
+            <img src="images/parrot.jpg" alt="Bird 1">
+            <p>Parrot</p>
+        </div>
+
+        <!-- Example Fish -->
+        <div class="gallery-item" data-category="fish">
+            <img src="images/goldfish.jpg" alt="Fish 1">
+            <p>Goldfish</p>
+        </div>
+
+        <!-- Example Rabbit -->
+        <div class="gallery-item" data-category="rabbits">
+            <img src="images/rabbitdwarf.jpg" alt="Rabbit 1">
+            <p>Netherland Dwarf</p>
+        </div>
+
+        <!-- Add more pets here -->
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 Afiq Darwish</p>
+</footer>
+
+<!-- Optional JS for filtering -->
+<script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelector('.filter-btn.active').classList.remove('active');
+            btn.classList.add('active');
+
+            const category = btn.dataset.category;
+
+            galleryItems.forEach(item => {
+                if(category === 'all' || item.dataset.category === category){
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

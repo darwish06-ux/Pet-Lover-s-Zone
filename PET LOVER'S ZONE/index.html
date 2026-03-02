@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Lovers Zone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="Pet Lovers Zone Logo">
+    <span>Pet Lovers Zone</span>
+</a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pet-care.html">PetCare</a></li>
+            <li><a href="gallery.html">PetGallery</a></li>
+            <li><a href="fun-facts.html">FunFacts</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero-section">
+    <div class="hero-slideshow">
+        <img src="images/banner3.jpg" class="slide active" alt="Pet Banner 1">
+        <img src="images/Banner2.jpg" class="slide" alt="Pet Banner 2">
+        <img src="images/banner4.jpg" class="slide" alt="Pet Banner 3">
+    </div>
+    <div class="hero-content">
+        <h1>Welcome to Pet Lovers Zone</h1>
+         <p><strong>Simple and reliable tips for feeding, grooming, and health care.</strong></p>
+        <a href="pet-care.html" class="btn">Explore Pet Care</a>
+    </div>
+</section>
+
+<section class="services-section">
+    <h2>We Care for All Pets</h2>
+<div class="services-cards">
+    <div class="card">
+        <h3>Pet Care Guides</h3>
+        <p>Simple and reliable tips for feeding, grooming, and health care.</p>
+    </div>
+
+    <div class="card">
+        <h3>Learning Hub</h3>
+        <p>Easy-to-read information about different types of pets.</p>
+    </div>
+
+    <div class="card">
+        <h3>Pet Gallery</h3>
+        <p>A collection of cute and inspiring pet photos.</p>
+    </div>
+
+    <div class="card">
+        <h3>Fun Facts</h3>
+        <p>Interesting facts that make learning about pets enjoyable.</p>
+    </div>
+</div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 Afiq Darwish</p>
+</footer>
+
+<script>
+let slides = document.querySelectorAll('.hero-slideshow .slide');
+let current = 0;
+
+function nextSlide() {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+}
+
+// change slide every 3 seconds
+setInterval(nextSlide, 3000);
+</script>
+
+</body>
+</html>
